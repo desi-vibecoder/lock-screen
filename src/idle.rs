@@ -72,7 +72,7 @@ pub fn run_watch(
     let mut last_sleep_delta = clock_boottime_minus_monotonic_ms();
 
     eprintln!(
-        "niri-ios-lock watch: idle timeout={}s, screen_off={:?}s, suspend_detect={}",
+        "lock-screen watch: idle timeout={}s, screen_off={:?}s, suspend_detect={}",
         idle_timeout_secs, screen_off_timeout_secs, lock_after_suspend
     );
 
@@ -84,7 +84,7 @@ pub fn run_watch(
             if let Some(delta) = clock_boottime_minus_monotonic_ms() {
                 if let Some(prev) = last_sleep_delta {
                     if delta.saturating_sub(prev) >= 2_500 {
-                        eprintln!("niri-ios-lock watch: resume from suspend detected, locking...");
+                        eprintln!("lock-screen watch: resume from suspend detected, locking...");
                         spawn_lock_if_not_running(state.config_path.as_deref());
                     }
                 }
@@ -131,7 +131,7 @@ fn spawn_lock_if_not_running(config_path: Option<&std::path::Path>) {
     }
     let exe = match std::env::current_exe() {
         Ok(p) => p,
-        Err(_) => PathBuf::from("niri-ios-lock"),
+        Err(_) => PathBuf::from("lock-screen"),
     };
     let mut cmd = Command::new(exe);
     cmd.arg("lock");
@@ -142,7 +142,7 @@ fn spawn_lock_if_not_running(config_path: Option<&std::path::Path>) {
         .stdout(Stdio::null())
         .stderr(Stdio::inherit());
     if let Err(e) = cmd.spawn() {
-        eprintln!("niri-ios-lock watch: failed to spawn lock screen: {e}");
+        eprintln!("lock-screen watch: failed to spawn lock screen: {e}");
     }
 }
 

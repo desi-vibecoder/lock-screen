@@ -257,7 +257,7 @@ impl AppState {
                 match Renderer::new(phys_w, phys_h, &self.base_wallpaper, &self.lock_state.config) {
                     Ok(r) => out.renderer = Some(r),
                     Err(e) => {
-                        eprintln!("niri-ios-lock: renderer init failed: {e}");
+                        eprintln!("lock-screen: renderer init failed: {e}");
                         continue;
                     }
                 }
@@ -281,7 +281,7 @@ impl AppState {
                 match ShmSlot::create(&shm, phys_w, phys_h, qh) {
                     Ok(slot) => out.slots[slot_idx] = Some(slot),
                     Err(e) => {
-                        eprintln!("niri-ios-lock: shm buffer create failed: {e}");
+                        eprintln!("lock-screen: shm buffer create failed: {e}");
                         continue;
                     }
                 }
@@ -642,14 +642,14 @@ fn load_configured_or_default_wallpaper(config: &Config, fallback_w: u32, fallba
     if let Some(path) = &config.appearance.wallpaper {
         match RgbaImage::load_from_path(path) {
             Ok(img) => return img,
-            Err(e) => eprintln!("niri-ios-lock: wallpaper load warning: {e}"),
+            Err(e) => eprintln!("lock-screen: wallpaper load warning: {e}"),
         }
     }
     RgbaImage::generate_ios27_mesh(fallback_w, fallback_h)
 }
 
 fn create_shm_file(size: usize) -> Result<File> {
-    let name = CString::new("niri-ios-lock-shm").unwrap();
+    let name = CString::new("lock-screen-shm").unwrap();
     let fd = unsafe { libc::memfd_create(name.as_ptr(), libc::MFD_CLOEXEC) };
     let file = if fd >= 0 {
         unsafe { File::from_raw_fd(fd) }
@@ -657,7 +657,7 @@ fn create_shm_file(size: usize) -> Result<File> {
         let dir = std::env::var_os("XDG_RUNTIME_DIR")
             .map(std::path::PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
-        let path = dir.join(format!("niri-ios-lock-shm-{}", std::process::id()));
+        let path = dir.join(format!("lock-screen-shm-{}", std::process::id()));
         let f = fs::OpenOptions::new()
             .read(true)
             .write(true)
@@ -685,7 +685,7 @@ pub fn lock_pid_path() -> std::path::PathBuf {
     let dir = std::env::var_os("XDG_RUNTIME_DIR")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
-    dir.join("niri-ios-lock.pid")
+    dir.join("lock-screen.pid")
 }
 
 struct PidGuard(std::path::PathBuf);

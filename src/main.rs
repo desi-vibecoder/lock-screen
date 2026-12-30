@@ -19,12 +19,12 @@ use zeroize::Zeroizing;
 
 #[derive(Parser)]
 #[command(
-    name = "niri-ios-lock",
+    name = "lock-screen",
     version,
     about = "iOS 27 Liquid Glass PIN lock screen for niri (ext-session-lock-v1)"
 )]
 struct Cli {
-    /// Path to TOML config file (defaults to ~/.config/niri-ios-lock/config.toml).
+    /// Path to TOML config file (defaults to ~/.config/lock-screen/config.toml).
     #[arg(short, long, global = true)]
     config: Option<PathBuf>,
 

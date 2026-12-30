@@ -1,12 +1,12 @@
 [package]
-name = "niri-ios-lock"
+name = "lock-screen"
 version = "0.1.0"
 edition = "2021"
 description = "An iOS 27 Liquid Glass PIN lock screen for niri (Wayland ext-session-lock-v1)"
 license = "MIT"
 
 [[bin]]
-name = "niri-ios-lock"
+name = "lock-screen"
 path = "src/main.rs"
 
 [dependencies]

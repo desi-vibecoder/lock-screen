@@ -1,5 +1,5 @@
-# niri-ios-lock — iOS 27 Liquid Glass PIN Lock Screen configuration
-# Copy to ~/.config/niri-ios-lock/config.toml (chmod 600 if using auth.pin_hash!)
+# lock-screen — iOS 27 Liquid Glass PIN Lock Screen configuration
+# Copy to ~/.config/lock-screen/config.toml (chmod 600 if using auth.pin_hash!)
 
 [auth]
 # "pam"        = Linux login password via PAM (recommended default; supports PIN or full password)
@@ -9,7 +9,7 @@ mode = "pam"
 pam_service = "login"
 
 # Only needed for mode = "pin" or "pin_or_pam".
-# Generate with: niri-ios-lock hash-pin
+# Generate with: lock-screen hash-pin
 # pin_hash = "$argon2id$v=19$m=19456,t=2,p=1$..."
 
 # 4 or 6 for classic iOS dots; set 0 for variable length (manual Enter).

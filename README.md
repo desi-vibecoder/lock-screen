@@ -1,4 +1,4 @@
-# niri-ios-lock
+# lock-screen
 
 An **iOS 27 Liquid Glass** PIN lock screen written in Rust for **niri** (Wayland `ext-session-lock-v1`).
 
@@ -22,7 +22,7 @@ An **iOS 27 Liquid Glass** PIN lock screen written in Rust for **niri** (Wayland
   - Built-in procedural iOS 27 aurora mesh wallpaper fallback (plus PNG/JPEG/WebP wallpaper or live `zwlr_screencopy_manager_v1` capture)
 - **Full Wayland session security**:
   - Uses **`ext-session-lock-v1`** (never layer-shell overlays), locking all monitors cleanly with HiDPI scaling and hotplug handling
-  - Supports **PAM** (system login password, including alphanumeric dynamic capsule morphing) **or** a dedicated **Argon2id numeric PIN** (`niri-ios-lock hash-pin`) **or** `pin_or_pam`
+  - Supports **PAM** (system login password, including alphanumeric dynamic capsule morphing) **or** a dedicated **Argon2id numeric PIN** (`lock-screen hash-pin`) **or** `pin_or_pam`
   - **Zeroized** passcode buffers (`zeroize`) and exponential **lockout backoff** (5s, 10s, 20s, … capped at 300s)
   - Race-free **`--daemonize` (`-f`)** flag that waits for `ext_session_lock_v1.locked` confirmation before exiting (ideal for `swayidle before-sleep`)
 - **Optional bottom buttons** (fully configurable & toggleable):
@@ -31,7 +31,7 @@ An **iOS 27 Liquid Glass** PIN lock screen written in Rust for **niri** (Wayland
   - Hide either set anytime with `--no-bottom-buttons`, `--no-corner-buttons`, or in `config.toml`
 - **Inactivity & suspend integration**:
   - Ready-to-paste `swayidle` config (recommended for zero-flash *pre-sleep* locking)
-  - Built-in `niri-ios-lock watch` daemon using `ext-idle-notify-v1` + `CLOCK_BOOTTIME` wake-from-suspend detection (zero external daemon required!)
+  - Built-in `lock-screen watch` daemon using `ext-idle-notify-v1` + `CLOCK_BOOTTIME` wake-from-suspend detection (zero external daemon required!)
 
 ## System Dependencies
 
@@ -56,14 +56,14 @@ Add to `~/.config/niri/config.kdl` (see [`configs/niri-snippet.kdl`](configs/nir
 
 ```kdl
 spawn-at-startup "swayidle" "-w" \
-    "timeout" "300" "niri-ios-lock lock --daemonize" \
+    "timeout" "300" "lock-screen lock --daemonize" \
     "timeout" "360" "niri msg action power-off-monitors" \
     "resume" "niri msg action power-on-monitors" \
-    "before-sleep" "niri-ios-lock lock --daemonize" \
-    "lock" "niri-ios-lock lock --daemonize"
+    "before-sleep" "lock-screen lock --daemonize" \
+    "lock" "lock-screen lock --daemonize"
 
 binds {
-    Mod+Alt+L { spawn "niri-ios-lock" "lock"; }
+    Mod+Alt+L { spawn "lock-screen" "lock"; }
 }
 ```
 
@@ -72,16 +72,16 @@ binds {
 Uses `ext-idle-notify-v1` for inactivity and detects suspend wake-up via `CLOCK_BOOTTIME - CLOCK_MONOTONIC` jump:
 
 ```kdl
-spawn-at-startup "niri-ios-lock" "watch" "--idle-timeout" "300" "--screen-off-timeout" "360"
+spawn-at-startup "lock-screen" "watch" "--idle-timeout" "300" "--screen-off-timeout" "360"
 ```
 
-Or enable the systemd user unit in [`configs/niri-ios-lock-idle.service`](configs/niri-ios-lock-idle.service):
+Or enable the systemd user unit in [`configs/lock-screen-idle.service`](configs/lock-screen-idle.service):
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp configs/niri-ios-lock-idle.service ~/.config/systemd/user/
+cp configs/lock-screen-idle.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user add-wants niri.service niri-ios-lock-idle.service
+systemctl --user add-wants niri.service lock-screen-idle.service
 ```
 
 ## Optional Dedicated Numeric PIN
@@ -89,10 +89,10 @@ systemctl --user add-wants niri.service niri-ios-lock-idle.service
 By default `auth.mode = "pam"` uses your Linux login password (`pam_service = "login"`). To unlock with a 4- or 6-digit numeric PIN:
 
 ```bash
-niri-ios-lock hash-pin
+lock-screen hash-pin
 ```
 
-Paste the generated `$argon2id$...` hash into `~/.config/niri-ios-lock/config.toml` (keep file mode `0600`):
+Paste the generated `$argon2id$...` hash into `~/.config/lock-screen/config.toml` (keep file mode `0600`):
 
 ```toml
 [auth]
@@ -106,10 +106,10 @@ pin_hash = "$argon2id$..."
 ## Preview Without Locking
 
 ```bash
-niri-ios-lock preview --output preview.png --dots 3
-niri-ios-lock preview --output preview-dark.png --glass-style dark --glass-opacity 0.55 --pill-buttons --press-digit 5
-niri-ios-lock preview --output preview-clock.png --clock
-niri-ios-lock preview --output preview-minimal.png --no-bottom-buttons --no-corner-buttons
+lock-screen preview --output preview.png --dots 3
+lock-screen preview --output preview-dark.png --glass-style dark --glass-opacity 0.55 --pill-buttons --press-digit 5
+lock-screen preview --output preview-clock.png --clock
+lock-screen preview --output preview-minimal.png --no-bottom-buttons --no-corner-buttons
 ```
 
 ## Controls

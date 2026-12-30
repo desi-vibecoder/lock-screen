@@ -252,13 +252,13 @@ impl Default for CornerButtonsConfig {
 impl Config {
     pub fn default_config_path() -> Option<PathBuf> {
         if let Some(xdg) = std::env::var_os("XDG_CONFIG_HOME") {
-            let p = PathBuf::from(xdg).join("niri-ios-lock").join("config.toml");
+            let p = PathBuf::from(xdg).join("lock-screen").join("config.toml");
             return Some(p);
         }
         std::env::var_os("HOME").map(|h| {
             PathBuf::from(h)
                 .join(".config")
-                .join("niri-ios-lock")
+                .join("lock-screen")
                 .join("config.toml")
         })
     }
