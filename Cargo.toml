@@ -1,0 +1,35 @@
+[package]
+name = "niri-ios-lock"
+version = "0.1.0"
+edition = "2021"
+description = "An iOS 27 Liquid Glass PIN lock screen for niri (Wayland ext-session-lock-v1)"
+license = "MIT"
+
+[[bin]]
+name = "niri-ios-lock"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+argon2 = "0.5"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+fontdb = "0.23"
+fontdue = "0.9"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+libc = "0.2"
+memmap2 = "0.9"
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+tiny-skia = "0.11"
+toml = "0.8"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+xkbcommon = "0.8"
+zeroize = "1.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"

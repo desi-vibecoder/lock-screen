@@ -1,0 +1,100 @@
+# niri-ios-lock — iOS 27 Liquid Glass PIN Lock Screen configuration
+# Copy to ~/.config/niri-ios-lock/config.toml (chmod 600 if using auth.pin_hash!)
+
+[auth]
+# "pam"        = Linux login password via PAM (recommended default; supports PIN or full password)
+# "pin"        = Numeric PIN verified against Argon2id `pin_hash` below
+# "pin_or_pam" = Try `pin_hash` for matching numeric PINs, otherwise fall back to PAM
+mode = "pam"
+pam_service = "login"
+
+# Only needed for mode = "pin" or "pin_or_pam".
+# Generate with: niri-ios-lock hash-pin
+# pin_hash = "$argon2id$v=19$m=19456,t=2,p=1$..."
+
+# 4 or 6 for classic iOS dots; set 0 for variable length (manual Enter).
+pin_length = 6
+auto_submit = true
+
+# Exponential lockout after consecutive failures (5s, 10s, 20s, ... capped at 300s).
+max_failed_attempts = 5
+lockout_base_seconds = 5
+
+[appearance]
+# Leave unset to use live screencopy (when screencopy = true) or the built-in iOS 27 aurora mesh.
+# wallpaper = "/home/you/Pictures/wallpaper.png"
+screencopy = true
+
+blur_radius = 34
+clock_blur_radius = 6
+wallpaper_dim = 0.28
+
+# "clear" | "tinted" | "dark" (Ultra Dark Liquid Glass)
+glass_style = "clear"
+
+# Continuous iOS 27 Liquid Glass opacity slider (0.0 = crystal clear, 1.0 = dense frosted tint)
+glass_opacity = 0.34
+
+# Convex lens refraction & edge chromatic dispersion strength (0.0..=1.0)
+refraction_strength = 0.80
+
+# Auto-detects SF Pro Display / Inter / Helvetica Neue / Noto Sans / Liberation Sans / DejaVu Sans
+# font_family = "SF Pro Display"
+# font_path = "/usr/share/fonts/..."
+
+show_letters = true
+show_clock_on_pin = true
+clock_24h = false
+show_seconds = false
+
+# "pin" (open directly to passcode keypad) | "clock" (open to huge lock-screen clock first)
+start_screen = "pin"
+prompt_text = "Enter Passcode"
+unlock_animation = true
+scale = 1.0
+primary_output_only = false
+
+# Optional left/right buttons beneath the 3x4 PIN keypad
+[bottom_buttons]
+enabled = true
+# "text" (classic iOS borderless) | "pill" (translucent Liquid Glass pills)
+style = "text"
+
+[bottom_buttons.left]
+enabled = true
+label = "Power"
+icon = "power"
+# Actions: suspend | screen_off | power_off | reboot | hibernate | cancel_or_delete | delete | clear | toggle_clock | command | none
+# (Tip: set label = "Emergency" or action = "suspend" if preferred)
+action = "power_off"
+confirm = true
+
+[bottom_buttons.right]
+enabled = true
+label = "Cancel"
+icon = "delete"
+# "cancel_or_delete" automatically switches from "Cancel" to "Delete" when digits are entered.
+action = "cancel_or_delete"
+confirm = false
+
+# Optional circular Liquid Glass corner buttons (iOS Flashlight / Camera positions)
+[corner_buttons]
+enabled = true
+
+[corner_buttons.left]
+enabled = true
+label = "Suspend"
+icon = "moon"
+action = "suspend"
+confirm = false
+
+[corner_buttons.right]
+enabled = true
+label = "Display Off"
+icon = "screen_off"
+action = "screen_off"
+# To make this a custom command instead:
+# action = "command"
+# command = "systemctl poweroff"
+# confirm = true
+confirm = false

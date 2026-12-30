@@ -1,0 +1,13 @@
+[Unit]
+Description=niri-ios-lock inactivity & resume watcher
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/niri-ios-lock watch --idle-timeout 300 --screen-off-timeout 360
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

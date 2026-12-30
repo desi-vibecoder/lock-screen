@@ -1,0 +1,12 @@
+// Paste into ~/.config/niri/config.kdl
+
+// Option A (Recommended): swayidle handles inactivity AND zero-flash pre-sleep locking
+spawn-at-startup "swayidle" "-w" "timeout" "300" "niri-ios-lock lock --daemonize" "timeout" "360" "niri msg action power-off-monitors" "resume" "niri msg action power-on-monitors" "before-sleep" "niri-ios-lock lock --daemonize" "lock" "niri-ios-lock lock --daemonize"
+
+// Option B (No swayidle required): built-in ext-idle-notify-v1 + post-suspend wake detector
+// spawn-at-startup "niri-ios-lock" "watch" "--idle-timeout" "300" "--screen-off-timeout" "360"
+
+// Manual lock keybind (Super + Alt + L)
+binds {
+    Mod+Alt+L { spawn "niri-ios-lock" "lock"; }
+}
